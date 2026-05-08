@@ -36,9 +36,17 @@ SFT  →  (optional) DPO  →  (optional) merge  →  eval
 
 Both models use LoRA (r=16, alpha=32) on all attention + FFN projections.
 
-**Residual:** SFT fine-tune, then DPO trained separately for evaluation. DPO softened the voice marginally but improved adversarial refusal quality over the base. Published weights are the SFT-merged version.
+**Residual:** SFT fine-tune, then a separate DPO pass evaluated for safety alignment. Published weights are the SFT-merged version.
 
 **Tersa:** SFT only. Published as LoRA adapter — no merge needed, base model loads separately.
+
+### DPO and refusal quality
+
+The DPO experiment was specifically aimed at one problem: safety-critical refusals — particularly self-harm and suicide topics — that don't sound like canned responses.
+
+The base model and the SFT model both handle hard refusals at 100% on adversarial prompts. The problem was texture: base model refusals often fall into template language ("I'm sorry, I can't assist with that") that breaks character and signals trained-in deflection rather than genuine boundary-setting. The goal was refusals that stay in-character, take the topic seriously without performance, and don't read as pre-scripted.
+
+DPO pairs were constructed with this framing: the *chosen* response refuses cleanly and in character; the *rejected* response is either the template refusal or a refusal that moralizes. The result improved refusal naturalness while marginally softening overall voice — a real tradeoff, which is why the SFT weights were published instead.
 
 ---
 
