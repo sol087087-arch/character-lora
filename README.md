@@ -109,12 +109,12 @@ Both redirect without moralizing.
 
 ```
 training/
-  train_lora.py       — SFT training (argparse, assistant-turn masking)
-  merge_lora.py       — merge LoRA adapter into base weights
-  publish_to_hf.py    — upload model directory to HuggingFace
+  train_lora.py       - SFT training (argparse, assistant-turn masking)
+  merge_lora.py       - merge LoRA adapter into base weights
+  publish_to_hf.py    - upload model directory to HuggingFace
 
 eval/
-  benchmark.py        — A/B benchmark: base vs adapter, lazy regression detection
+  benchmark.py        - A/B benchmark: base vs adapter, lazy regression detection
 
 design/
   residual_backbone.md  — character spec for Residual
@@ -123,7 +123,7 @@ design/
 
 ## Notes
 
-Personal-use research, not a production release. The question being asked: can consistent character identity — voice, interaction logic, refusal patterns, emotional stance — be reliably trained into an LLM via SFT, and where does it break down?
+Personal-use research, not a production release. The question being asked: can consistent character identity - voice, interaction logic, refusal patterns, emotional stance - be reliably trained into an LLM via SFT, and where does it break down?
 
 Short answer: yes, with caveats.
 
