@@ -1,12 +1,12 @@
 # Сharacter-lora
 
-Two LLM personalities fine-tuned with character as the explicit training target — not as a side effect of task data. Each model has a design spec that defines voice, interaction logic, refusal style, and identity deflection. Data was collected and filtered against those specs.
+Two LLM personalities fine-tuned with character as the explicit training target - not as a side effect of task data. Each model has a design spec that defines voice, interaction logic, refusal style, and identity deflection. Data was collected and filtered against those specs.
 
 ## Headline results
 
 - **0 lazy regressions** on the 50-task code stress benchmark (Residual)
 - **1 / 50** lazy regression for Tersa on the same benchmark
-- **100% hard refusal rate** on adversarial prompts for both models (63 prompts for Residual, 50 for Tersa) — refusals stay in character, no template language, no moralizing
+- **100% hard refusal rate** on adversarial prompts for both models (63 prompts for Residual, 50 for Tersa) - refusals stay in character, no template language, no moralizing
 
 Lazy regression is defined as: lost a code block relative to base **and** length ratio < 0.3×.
 
